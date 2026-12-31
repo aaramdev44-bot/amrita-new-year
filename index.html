@@ -8,84 +8,107 @@
 
 <style>
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
-  background: linear-gradient(145deg,#160b25,#38132d,#160b25);
-  color: white;
-  font-family: Georgia, serif;
-  text-align: center;
   min-height: 100vh;
-  overflow-x: hidden;
+  background: linear-gradient(145deg,#180d25,#45172f,#1b1029);
+  color: white;
+  font-family: Georgia,serif;
+  text-align: center;
 }
 
 .container {
-  max-width: 650px;
+  width: 100%;
+  max-width: 600px;
   margin: auto;
-  padding: 65px 22px;
+  padding: 45px 20px;
 }
 
 .heart {
-  color: #ff719d;
-  font-size: 55px;
-  animation: beat 1s infinite alternate;
+  font-size: 48px;
+  color: #ff83ae;
+  animation: beat 1.2s infinite alternate;
 }
 
 @keyframes beat {
-  to { transform: scale(1.2); }
+  to { transform: scale(1.15); }
 }
 
 h1 {
-  font-size: 38px;
-  margin: 22px 0;
-  color: #ffb8d0;
+  color: #ffc0d8;
+  font-size: 36px;
+  margin: 20px 0;
 }
 
 p {
-  line-height: 1.8;
   color: #f6dce8;
   font-size: 17px;
+  line-height: 1.8;
 }
 
 button {
-  background: #ff6b9a;
-  color: white;
+  background: #ff6d9e;
   border: none;
-  padding: 14px 25px;
   border-radius: 30px;
+  padding: 14px 28px;
+  color: white;
   font-size: 16px;
-  margin: 25px 5px;
+  margin: 20px 5px;
   cursor: pointer;
 }
 
-button:hover {
-  background: #e93c79;
+button:active {
+  transform: scale(.96);
 }
 
 .card {
-  background: rgba(255,255,255,0.09);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 20px;
-  padding: 25px;
-  margin: 22px 0;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  padding: 22px;
+  border-radius: 22px;
+  margin-top: 30px;
 }
 
 .hidden {
   display: none;
 }
 
+.photo {
+  width: 100%;
+  height: 360px;
+  object-fit: contain;
+  background: rgba(0,0,0,.2);
+  border-radius: 15px;
+  margin: 20px 0;
+}
+
 .reason {
-  color: #ffd1e0;
-  font-size: 18px;
-  margin: 16px 0;
+  color: #ffd0e1;
+  font-size: 21px;
+  line-height: 1.6;
+  min-height: 65px;
+}
+
+.counter {
+  color: #ffb2ce;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.letter {
+  white-space: pre-wrap;
+  text-align: left;
+  line-height: 2;
+  color: #ffe3ed;
 }
 
 footer {
-  margin-top: 50px;
-  color: #e9a9c1;
+  margin: 45px 0 15px;
+  color: #e8a7c2;
   font-size: 14px;
 }
 
@@ -101,17 +124,16 @@ footer {
 <h1>Happy New Year 2027</h1>
 
 <p>
-To the girl who made my ordinary days
-a little more special...
+A new year, a new chapter,
+and 12 little reasons to smile.
 </p>
 
-<h2 style="margin-top:30px;color:#ffc4d9">
-Amrita ❤️
+<h2 style="color:#ffd0e1;margin:25px">
+For Amrita ❤️
 </h2>
 
-<p style="margin-top:20px">
-Before this new year begins, I have
-something special for you.
+<p>
+I have something special prepared for you.
 </p>
 
 <button onclick="openSurprise()">
@@ -121,106 +143,151 @@ Open Your Surprise ✨
 <div id="surprise" class="hidden">
 
 <div class="card">
-<h2>A New Chapter Begins 💌</h2>
-<p>
-Another year is beginning, and I just
-want you to know that having you in
-my life makes this journey special.
+<h2 style="color:#ffc0d8">
+12 Reasons, 12 Memories ❤️
+</h2>
+
+<p style="margin-top:12px">
+Every picture holds a memory,
+and every reason has a little story.
+</p>
+
+<img id="photo" class="photo" src="" alt="A special memory">
+
+<div class="counter" id="counter"></div>
+
+<div class="reason" id="reason"></div>
+
+<button onclick="previous()">← Previous</button>
+<button onclick="next()">Next →</button>
+
+</div>
+
+<div class="card">
+<h2 style="color:#ffc0d8;margin-bottom:20px">
+A Letter For You 💌
+</h2>
+
+<p class="letter">
+A personal letter from Samrat will be added here.
+
+This space is reserved for your own words.
 </p>
 </div>
 
 <div class="card">
-<h2>12 Little Reasons ❤️</h2>
-<div id="reasons"></div>
-<button onclick="nextReason()">Next Reason →</button>
-</div>
-
-<div class="card">
-<h2>A Letter For You 💗</h2>
+<h2 style="color:#ffc0d8">
+One Last Wish 🌙
+</h2>
 
 <p>
-Dear Amrita,
-
-As we step into 2027, I don't wish
-for a perfect year. I wish for a year
-where we understand each other better,
-support each other's dreams, laugh
-together and keep making beautiful
-memories.
-
-Thank you for being a special part
-of my life.
-
-Whatever this year brings, I hope
-we face it with patience, honesty
-and happiness.
-
-May your smile never lose its magic
-and may all your dreams find their way
-to you.
-
-Happy New Year, Amrita!
-
-With lots of love,
-Samrat ❤️
+May 2027 bring you happiness,
+peace, success and countless
+beautiful moments.
 </p>
-</div>
 
-<div class="card">
-<h2>One Last Thing... 🌙</h2>
-<p>
-My favourite part of this new year
-is having another chapter of life
-ahead of us.
-</p>
-<h1>2027 ❤️</h1>
-<p>Let's make it unforgettable.</p>
+<h1>Happy New Year ❤️</h1>
+
+<p>With love, Samrat</p>
 </div>
 
 </div>
 
 <footer>
 Made with love by Samrat ❤️
-<br><br>
-A little surprise, just for you.
 </footer>
 
 </div>
 
 <script>
 
-function openSurprise() {
-  document.getElementById("surprise")
-    .classList.remove("hidden");
-  document.getElementById("surprise")
-    .scrollIntoView({behavior:"smooth"});
+const memories = [
+
+{
+photo:"photos/IMG-20261122-WA0000.jpg",
+reason:"You make ordinary moments feel special."
+},
+{
+photo:"photos/IMG-20261122-WA0002.jpg",
+reason:"Your smile brings happiness into my days."
+},
+{
+photo:"photos/IMG-20261122-WA0004.jpg",
+reason:"You have a beautiful way of being yourself."
+},
+{
+photo:"photos/IMG-20261203-WA0000.jpg",
+reason:"You remind me that little moments matter."
+},
+{
+photo:"photos/IMG-20261205-WA0019.jpg",
+reason:"Your dreams deserve all the encouragement."
+},
+{
+photo:"photos/IMG-20261205-WA0020.jpg",
+reason:"Every conversation becomes a memory."
+},
+{
+photo:"photos/IMG-20261206-WA0001.jpg",
+reason:"You make my days more meaningful."
+},
+{
+photo:"photos/IMG-20261206-WA0003.jpg",
+reason:"I admire the person you are."
+},
+{
+photo:"photos/IMG-20261206-WA0005.jpg",
+reason:"You bring something unique into my life."
+},
+{
+photo:"photos/IMG-20261206-WA0007.jpg",
+reason:"There is always something new to appreciate about you."
+},
+{
+photo:"photos/IMG_20261127_233851_240.jpg",
+reason:"You are an important part of my memories."
+},
+{
+photo:"photos/Snapchat-2038178431.jpg",
+reason:"Because being you is reason enough. ❤️"
 }
 
-const reasons = [
-"You make ordinary moments special.",
-"Your smile can brighten a difficult day.",
-"You have your own beautiful way of thinking.",
-"You inspire me to keep growing.",
-"Talking with you creates lovely memories.",
-"You make me appreciate little things.",
-"Your happiness matters to me.",
-"I admire your dreams and ambitions.",
-"You bring unexpected joy into my days.",
-"Every conversation has its own memories.",
-"You remind me to be a better person.",
-"Because you are uniquely you. ❤️"
 ];
 
-let index = 0;
+let current = 0;
 
-function nextReason() {
-  document.getElementById("reasons").innerHTML =
-    `<div class="reason">${index+1}. ${reasons[index]}</div>`;
+function showMemory() {
 
-  index = (index + 1) % reasons.length;
+const memory = memories[current];
+
+document.getElementById("photo").src = memory.photo;
+
+document.getElementById("reason").textContent =
+memory.reason;
+
+document.getElementById("counter").textContent =
+"Memory " + (current + 1) + " of 12";
+
 }
 
-nextReason();
+function next() {
+current = (current + 1) % memories.length;
+showMemory();
+}
+
+function previous() {
+current = (current - 1 + memories.length) % memories.length;
+showMemory();
+}
+
+function openSurprise() {
+document.getElementById("surprise").classList.remove("hidden");
+showMemory();
+
+document.getElementById("surprise").scrollIntoView({
+behavior:"smooth"
+});
+}
 
 </script>
 
