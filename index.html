@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Amrita ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(145deg,#160b25,#38132d,#160b25);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  padding: 65px 22px;
+}
+
+.heart {
+  color: #ff719d;
+  font-size: 55px;
+  animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+  to { transform: scale(1.2); }
+}
+
+h1 {
+  font-size: 38px;
+  margin: 22px 0;
+  color: #ffb8d0;
+}
+
+p {
+  line-height: 1.8;
+  color: #f6dce8;
+  font-size: 17px;
+}
+
+button {
+  background: #ff6b9a;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin: 25px 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e93c79;
+}
+
+.card {
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 22px 0;
+}
+
+.hidden {
+  display: none;
+}
+
+.reason {
+  color: #ffd1e0;
+  font-size: 18px;
+  margin: 16px 0;
+}
+
+footer {
+  margin-top: 50px;
+  color: #e9a9c1;
+  font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="heart">♥</div>
+
+<h1>Happy New Year 2027</h1>
+
+<p>
+To the girl who made my ordinary days
+a little more special...
+</p>
+
+<h2 style="margin-top:30px;color:#ffc4d9">
+Amrita ❤️
+</h2>
+
+<p style="margin-top:20px">
+Before this new year begins, I have
+something special for you.
+</p>
+
+<button onclick="openSurprise()">
+Open Your Surprise ✨
+</button>
+
+<div id="surprise" class="hidden">
+
+<div class="card">
+<h2>A New Chapter Begins 💌</h2>
+<p>
+Another year is beginning, and I just
+want you to know that having you in
+my life makes this journey special.
+</p>
+</div>
+
+<div class="card">
+<h2>12 Little Reasons ❤️</h2>
+<div id="reasons"></div>
+<button onclick="nextReason()">Next Reason →</button>
+</div>
+
+<div class="card">
+<h2>A Letter For You 💗</h2>
+
+<p>
+Dear Amrita,
+
+As we step into 2027, I don't wish
+for a perfect year. I wish for a year
+where we understand each other better,
+support each other's dreams, laugh
+together and keep making beautiful
+memories.
+
+Thank you for being a special part
+of my life.
+
+Whatever this year brings, I hope
+we face it with patience, honesty
+and happiness.
+
+May your smile never lose its magic
+and may all your dreams find their way
+to you.
+
+Happy New Year, Amrita!
+
+With lots of love,
+Samrat ❤️
+</p>
+</div>
+
+<div class="card">
+<h2>One Last Thing... 🌙</h2>
+<p>
+My favourite part of this new year
+is having another chapter of life
+ahead of us.
+</p>
+<h1>2027 ❤️</h1>
+<p>Let's make it unforgettable.</p>
+</div>
+
+</div>
+
+<footer>
+Made with love by Samrat ❤️
+<br><br>
+A little surprise, just for you.
+</footer>
+
+</div>
+
+<script>
+
+function openSurprise() {
+  document.getElementById("surprise")
+    .classList.remove("hidden");
+  document.getElementById("surprise")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+const reasons = [
+"You make ordinary moments special.",
+"Your smile can brighten a difficult day.",
+"You have your own beautiful way of thinking.",
+"You inspire me to keep growing.",
+"Talking with you creates lovely memories.",
+"You make me appreciate little things.",
+"Your happiness matters to me.",
+"I admire your dreams and ambitions.",
+"You bring unexpected joy into my days.",
+"Every conversation has its own memories.",
+"You remind me to be a better person.",
+"Because you are uniquely you. ❤️"
+];
+
+let index = 0;
+
+function nextReason() {
+  document.getElementById("reasons").innerHTML =
+    `<div class="reason">${index+1}. ${reasons[index]}</div>`;
+
+  index = (index + 1) % reasons.length;
+}
+
+nextReason();
+
+</script>
+
+</body>
+</html>
+
